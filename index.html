@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1b1d21">
+<title>KNRY Performance</title>
+<meta name="claude:search" content="KNRY Performance adlı Car Parking Multiplayer klanının sade ve kurumsal Türkçe web sitesi. Ziyaretçi hakkımızda, kurallar, kadro ve sık sorulan sorular bölümlerine geçer, kuralları onaylayıp dört adımlı üyelik başvurusunu doldurur. Açık zeminde antrasit ve koyu kırmızı renkler, serif başlıklar kullanılır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Düzen: sade kurumsal sayfa. Antrasit üst bar, açık gövde, tek vurgu rengi (koyu kırmızı). Her menü öğesi kendi sayfasını açar. */
+:root{
+  --bg:#f5f5f3; --paper:#ffffff; --ink:#1b1d21; --mute:#5d6168; --line:#d9d9d6;
+  --dark:#1b1d21; --red:#9b1c24; --red-d:#7c161d; --ok:#1f7a45; --bad:#b3261e;
+  --head:"Source Serif 4",Georgia,"Times New Roman",serif; --body:"IBM Plex Sans",Arial,Helvetica,sans-serif;
+  --max:1080px; color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.wrap{width:min(var(--max),100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
+p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--dark);color:#fff;position:sticky;top:0;z-index:20;border-bottom:3px solid var(--red)}
+.nav{min-height:64px;display:flex;align-items:center;gap:24px}
+.brand{font-family:var(--head);font-weight:700;font-size:20px;letter-spacing:.3px}
+.links{display:flex;gap:2px;margin-left:auto}
+.links a{padding:22px 14px;font-size:14px;font-weight:500;color:#c9cacd;border-bottom:3px solid transparent;margin-bottom:-3px}
+.links a:hover{color:#fff}.links a.on{color:#fff;border-bottom-color:#fff}
+.burger{display:none;margin-left:auto;background:none;border:1px solid #555;color:#fff;padding:6px 12px;cursor:pointer}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:#fff;border:1px solid var(--red);padding:12px 24px;font-size:15px;font-weight:600;cursor:pointer;border-radius:2px;transition:background .2s}
+.btn:hover{background:var(--red-d)}
+.btn.line{background:transparent;color:inherit;border-color:currentColor}
+.btn.line:hover{background:#0000000d}
+.hero .btn.line:hover{background:#ffffff18}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:8px 16px;font-size:14px}
+
+.panel{display:none}
+.panel.active{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.hero{background:var(--dark);color:#fff}
+.hero .wrap{padding:84px 0 76px;max-width:820px;margin-inline:max(16px,calc((100% - var(--max))/2))}
+.hero small{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#d49aa0}
+.hero h1{font-size:clamp(40px,6vw,64px);margin:14px 0 18px}
+.hero p{color:#c9cacd;font-size:18px;max-width:620px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.hero .row{margin-top:30px}
+
+.phead{background:var(--paper);border-bottom:1px solid var(--line);padding:44px 0 36px}
+.phead small{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:600}
+.phead h1{font-size:clamp(32px,4.5vw,44px);margin:8px 0 10px}
+.phead p{color:var(--mute);max-width:640px}
+.block{padding:48px 0 64px}
+.narrow{max-width:820px}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);padding:26px;border-radius:2px}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px}
+a.card{display:block;transition:border-color .2s}
+a.card:hover{border-color:var(--red)}
+a.card span{display:inline-block;margin-top:14px;color:var(--red);font-weight:600;font-size:14px}
+.sec{font-size:26px;margin-bottom:18px}
+.owner{background:var(--paper);border-block:1px solid var(--line);padding:30px 0}
+.owner .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.owner small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.owner strong{font-family:var(--head);font-size:24px;font-weight:600}
+
+details{background:var(--paper);border:1px solid var(--line);margin-bottom:8px;border-radius:2px}
+details[open]{border-color:#b9a0a3}
+summary{list-style:none;cursor:pointer;display:flex;gap:16px;align-items:center;padding:16px 20px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary .num{font-family:var(--head);color:var(--red);min-width:28px}
+summary .t{flex:1}
+summary::after{content:"+";font-size:22px;color:var(--mute)}
+details[open] summary::after{content:"–"}
+details .body{padding:0 20px 18px 64px;color:var(--mute);font-size:15px}
+.seen summary .num::after{content:" ✓";color:var(--ok);font-size:13px}
+.meter{height:4px;background:var(--line);margin:10px 0 20px}
+.meter i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.accept{margin-top:24px;padding:22px;background:var(--paper);border:1px solid var(--line)}
+.accept label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:15px}
+.accept input{accent-color:var(--red);width:18px;height:18px;margin-top:3px}
+
+.role h3{font-size:20px}
+.role{cursor:pointer;text-align:left;width:100%}
+.role .more{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--ink)}
+.role[aria-expanded=true]{border-color:var(--red)}.role[aria-expanded=true] .more{display:block}
+
+.wiz{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:start}
+.steps{background:var(--paper);border:1px solid var(--line);padding:20px;position:sticky;top:84px}
+.steps ol{list-style:none;margin:12px 0 0;padding:0}
+.steps li{display:flex;gap:12px;align-items:center;padding:9px 0;color:var(--mute);font-size:14px}
+.steps li b{width:26px;height:26px;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;flex:none;border-radius:50%}
+.steps li.on{color:var(--ink);font-weight:600}.steps li.on b{background:var(--red);border-color:var(--red);color:#fff}
+.steps li.done b{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps .ow{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.steps .ow strong{display:block;color:var(--ink);font-size:15px}
+form.card{padding:30px}
+fieldset{border:0;padding:0;margin:0;display:none}
+fieldset.on{display:block}
+fieldset h3{font-size:24px}
+fieldset>p{color:var(--mute);font-size:14px;margin:4px 0 20px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+.l{font-size:14px;font-weight:600}
+input[type=text],input[type=number],select,textarea{width:100%;background:#fff;border:1px solid #bdbdb9;padding:11px 12px;font-size:15px;border-radius:2px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #9b1c2418}
+textarea{min-height:120px;resize:vertical}
+.field.err input,.field.err select,.field.err textarea{border-color:var(--bad)}
+.emsg{display:none;color:var(--bad);font-size:13px}.field.err .emsg{display:block}
+.counter{font-size:12px;color:var(--mute);text-align:right}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opt{position:relative}.opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opt span{display:block;border:1px solid #bdbdb9;padding:10px;text-align:center;font-size:14px;background:#fff;border-radius:2px}
+.opt input:checked+span{background:var(--dark);border-color:var(--dark);color:#fff}
+.opt input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+.nav2{display:flex;justify-content:space-between;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.sum{margin:0;border:1px solid var(--line)}
+.sum div{display:grid;grid-template-columns:170px 1fr;gap:14px;padding:11px 16px;font-size:14px;border-bottom:1px solid var(--line)}
+.sum div:last-child{border:0}.sum dt{color:var(--mute)}.sum dd{margin:0;word-break:break-word}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:14px;cursor:pointer}
+.consent input{accent-color:var(--red);width:18px;height:18px;margin-top:3px}
+.status{display:none;margin-top:14px;padding:12px 14px;font-size:14px;background:#fbeceb;color:var(--bad);border:1px solid #e4b8b5}
+.status.show{display:block}
+.done{text-align:center;padding:44px 20px}
+.done .tick{width:60px;height:60px;margin:0 auto 14px;border:2px solid var(--ok);border-radius:50%;display:grid;place-items:center;font-size:30px;color:var(--ok)}
+.ref{display:inline-block;margin:16px 0;padding:10px 22px;font-family:var(--head);font-size:28px;letter-spacing:.12em;border:1px solid var(--line);background:var(--bg)}
+.gatebox{text-align:center;padding:56px 20px}
+.gatebox h2{margin-bottom:8px}
+.crumb{font-size:13px;color:var(--mute);margin-bottom:14px}.crumb a{text-decoration:underline;text-underline-offset:3px}
+
+footer{background:var(--dark);color:#a9abb0;padding:30px 0;font-size:13px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot strong{color:#fff;font-family:var(--head);font-size:17px;font-weight:600}
+.foot a{color:#c9cacd;margin-right:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--dark);color:#fff;padding:10px 18px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .cards{grid-template-columns:1fr 1fr}
+  .wiz{grid-template-columns:1fr}.steps{position:static}
+  .steps ol{display:grid;grid-template-columns:repeat(4,1fr)}.steps li{flex-direction:column;gap:4px;text-align:center;font-size:12px}
+}
+@media (max-width:720px){
+  .burger{display:block}
+  .links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--dark);flex-direction:column;padding:6px 16px 12px;border-bottom:3px solid var(--red)}
+  .links.open{display:flex}.links a{padding:13px 0;border:0;margin:0}
+  .cards,.fields,.opts{grid-template-columns:1fr}
+  .hero .wrap{padding:56px 0 50px}
+  details .body{padding-left:20px}
+  .sum div{grid-template-columns:1fr;gap:2px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#home">KNRY Performance</a>
+  <nav class="links" id="links" aria-label="Ana menü">
+    <a href="#home" data-r="home">Ana sayfa</a>
+    <a href="#about" data-r="about">Hakkımızda</a>
+    <a href="#rules" data-r="rules">Kurallar</a>
+    <a href="#roles" data-r="roles">Kadro</a>
+    <a href="#faq" data-r="faq">SSS</a>
+    <a href="#apply" data-r="apply">Başvuru</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+</div></header>
+
+<main>
+<!-- ANA SAYFA -->
+<section class="panel active" id="p-home">
+  <div class="hero"><div class="wrap">
+    <small>Resmî klan platformu</small>
+    <h1>KNRY Performance</h1>
+    <p>Saygıyı, aktifliği ve takım ruhunu önemseyen oyuncuların topluluğu. Normal oyuncu, içerik üreticisi, fotoğrafçı ya da editör olarak başvurabilirsiniz.</p>
+    <div class="row"><a class="btn" href="#rules">Başvuru sürecini başlat</a><a class="btn line" href="#about">Hakkımızda</a></div>
+  </div></div>
+  <div class="owner"><div class="wrap">
+    <div><small>Klan sahibi</small><strong>@knryperformancee</strong></div>
+    <button class="btn line sm" data-copy="@knryperformancee">Kullanıcı adını kopyala</button>
+  </div></div>
+  <div class="block"><div class="wrap">
+    <h2 class="sec">Bilgilendirme</h2>
+    <div class="cards">
+      <a class="card" href="#rules"><h3>Klan kuralları</h3><p>Üyelik koşulları ve davranış kuralları. Başvurudan önce okunması zorunludur.</p><span>Kuralları oku →</span></a>
+      <a class="card" href="#roles"><h3>Kadro</h3><p>Toplulukta yer alabileceğiniz roller ve görev tanımları.</p><span>Rolleri incele →</span></a>
+      <a class="card" href="#apply"><h3>Üyelik başvurusu</h3><p>Dört adımlı başvuru formu. Yalnızca 18 yaş ve üzeri adaylar başvurabilir.</p><span>Başvuruya geç →</span></a>
+    </div>
+  </div></div>
+</section>
+
+<!-- HAKKIMIZDA -->
+<section class="panel" id="p-about">
+  <div class="phead"><div class="wrap"><div class="crumb"><a href="#home">Ana sayfa</a> / Hakkımızda</div><small>KNRY Performance</small><h1>Hakkımızda</h1><p>Oyuncuları, içerik üreticilerini, fotoğrafçıları ve tasarımcıları aynı çatı altında toplayan bir oyun topluluğuyuz.</p></div></div>
+  <div class="block"><div class="wrap">
+    <p style="max-width:720px;font-size:18px;margin-bottom:30px">Amacımız saygılı, düzenli ve güvenilir bir ekip ortamı oluşturmaktır. Tüm üyeler aynı kurallara bağlıdır ve her aday aynı ölçüyle değerlendirilir.</p>
+    <div class="cards">
+      <div class="card"><h3>Herkese açık katılım</h3><p>Rolünüz veya oyun tarzınız ne olursa olsun, şartları karşılayan herkes başvurabilir.</p></div>
+      <div class="card"><h3>Saygı ve aktiflik</h3><p>Üyelerden kurallara uymaları ve imkânları ölçüsünde aktif kalmaları beklenir.</p></div>
+      <div class="card"><h3>Birlikte üretim</h3><p>Oyun buluşmaları, fotoğraf çekimleri ve içeriklerle ekip ruhu desteklenir.</p></div>
+    </div>
+    <div class="row" style="margin-top:30px"><a class="btn" href="#rules">Kuralları oku</a></div>
+  </div></div>
+</section>
+
+<!-- KURALLAR -->
+<section class="panel" id="p-rules">
+  <div class="phead"><div class="wrap"><div class="crumb"><a href="#home">Ana sayfa</a> / Kurallar</div><small>Üyelik yönetmeliği</small><h1>Klan kuralları</h1><p>Başvuru formu, tüm maddeleri okuyup onayladıktan sonra açılır.</p></div></div>
+  <div class="block"><div class="wrap narrow">
+    <div class="row" style="justify-content:space-between;align-items:center"><strong id="readTxt">Okunan: 0 / 10</strong><button class="btn line sm" id="openAll">Tümünü aç</button></div>
+    <div class="meter"><i id="readBar"></i></div>
+    <div id="ruleList"></div>
+    <div class="accept">
+      <label><input type="checkbox" id="acceptRules" disabled><span id="acceptTxt"></span></label>
+      <button class="btn" id="goApply" style="margin-top:16px" disabled>Kabul et ve başvuruya geç</button>
+    </div>
+  </div></div>
+</section>
+
+<!-- KADRO -->
+<section class="panel" id="p-roles">
+  <div class="phead"><div class="wrap"><div class="crumb"><a href="#home">Ana sayfa</a> / Kadro</div><small>Topluluk rolleri</small><h1>Kadro</h1><p>Hiçbir rol başvuruda öncelik sağlamaz. Ayrıntı için role tıklayın.</p></div></div>
+  <div class="block"><div class="wrap"><div class="cards" id="roleGrid"></div>
+    <div class="row" style="margin-top:30px"><a class="btn" href="#apply">Başvuruya geç</a></div></div></div>
+</section>
+
+<!-- SSS -->
+<section class="panel" id="p-faq">
+  <div class="phead"><div class="wrap"><div class="crumb"><a href="#home">Ana sayfa</a> / SSS</div><small>Yardım</small><h1>Sık sorulan sorular</h1><p>Aradığınız cevabı bulamazsanız klan sahibine yazabilirsiniz.</p></div></div>
+  <div class="block"><div class="wrap narrow">
+    <details><summary><span class="t">Kimler başvurabilir?</span></summary><div class="body">18 yaş ve üzeri herkes başvurabilir. Yanlış yaş bilgisi verilmesi başvurunun reddedilmesine neden olur.</div></details>
+    <details><summary><span class="t">Başvuru yapınca doğrudan kabul edilir miyim?</span></summary><div class="body">Hayır. Başvurular klan yönetimi tarafından değerlendirilir. Sonuç, formda verdiğiniz iletişim hesabından bildirilir.</div></details>
+    <details><summary><span class="t">Rolüm başvuruda avantaj sağlar mı?</span></summary><div class="body">Hayır. Normal oyuncu, içerik üreticisi, fotoğrafçı veya editör olmanız öncelik sağlamaz.</div></details>
+    <details><summary><span class="t">Ne kadar aktif olmam gerekir?</span></summary><div class="body">İmkânlarınız ölçüsünde aktif olmanız beklenir. Uzun süre yoksanız yönetime haber vermeniz yeterlidir.</div></details>
+    <details><summary><span class="t">Kurallara uymazsam ne olur?</span></summary><div class="body">İhlalin niteliğine göre uyarı, geçici uzaklaştırma veya üyeliğin sonlandırılması uygulanabilir.</div></details>
+    <div class="row" style="margin-top:26px"><a class="btn" href="#apply">Başvuruya geç</a><button class="btn line" data-copy="@knryperformancee">Klan sahibini kopyala</button></div>
+  </div></div>
+</section>
+
+<!-- BAŞVURU -->
+<section class="panel" id="p-apply">
+  <div class="phead"><div class="wrap"><div class="crumb"><a href="#home">Ana sayfa</a> / Başvuru</div><small>Aday kaydı</small><h1>Üyelik başvurusu</h1><p>Dört adımda tamamlayın. Yazdıklarınız bu tarayıcıda taslak olarak saklanır.</p></div></div>
+  <div class="block"><div class="wrap">
+    <div id="gateBox" class="card gatebox" style="display:none"><h2>Önce kuralları okuyun</h2><p>Başvuru formu, kurallar kabul edildikten sonra açılır.</p><a class="btn" href="#rules" style="margin-top:18px">Kurallara git</a></div>
+    <div class="wiz" id="wiz">
+      <aside class="steps"><strong style="font-family:var(--head);font-size:18px">Adımlar</strong>
+        <ol id="stepList"><li class="on"><b>1</b><span>Kimlik</span></li><li><b>2</b><span>Oyun ve aktiflik</span></li><li><b>3</b><span>Motivasyon</span></li><li><b>4</b><span>Özet</span></li></ol>
+        <div class="ow">Klan sahibi<strong>@knryperformancee</strong>Başvuru göndermek doğrudan kabul anlamına gelmez.</div>
+      </aside>
+      <form class="card" id="applyForm" novalidate>
+        <fieldset class="on" data-step="0">
+          <h3>Kimlik</h3><p>* işaretli alanlar zorunludur.</p>
+          <div class="fields">
+            <div class="field"><label class="l" for="name">Ad / kullanıcı adı *</label><input type="text" id="name" maxlength="70" data-req><span class="emsg">Bu alanı doldurun.</span></div>
+            <div class="field"><label class="l" for="age">Yaş *</label><input type="number" id="age" min="18" max="99" placeholder="18 ve üzeri" data-req><span class="emsg" id="ageMsg">Yaşınızı girin.</span></div>
+            <div class="field"><label class="l" for="game">Oyun içi isim *</label><input type="text" id="game" maxlength="50" data-req><span class="emsg">Bu alanı doldurun.</span></div>
+            <div class="field"><label class="l" for="contact">İletişim hesabı *</label><input type="text" id="contact" maxlength="100" placeholder="Instagram / Discord" data-req><span class="emsg">Size ulaşabileceğimiz hesabı yazın.</span></div>
+          </div>
+        </fieldset>
+        <fieldset data-step="1">
+          <h3>Oyun ve aktiflik</h3><p>Rolünüzü ve oyun sıklığınızı belirtin.</p>
+          <div class="fields">
+            <div class="field full"><span class="l" id="roleLbl">Topluluktaki rolünüz *</span><div class="opts" id="roleOpts" role="radiogroup" aria-labelledby="roleLbl"></div><span class="emsg">Bir rol seçin.</span></div>
+            <div class="field"><label class="l" for="activity">Aktiflik durumu *</label><select id="activity" data-req><option value="">Seçin</option><option>Her gün</option><option>Haftada 4-5 gün</option><option>Haftada 2-3 gün</option><option>Haftada 1 gün</option><option>Değişken</option></select><span class="emsg">Bir seçenek seçin.</span></div>
+            <div class="field"><label class="l" for="hours">Günlük aktiflik</label><select id="hours"><option value="">Seçin</option><option>1 saatten az</option><option>1-2 saat</option><option>2-4 saat</option><option>4 saatten fazla</option><option>Değişken</option></select></div>
+            <div class="field full"><label class="l" for="previous">Önceki klan</label><input type="text" id="previous" maxlength="70" placeholder="Varsa yazın"></div>
+          </div>
+        </fieldset>
+        <fieldset data-step="2">
+          <h3>Motivasyon</h3><p>Kendinizden ve katılım amacınızdan bahsedin.</p>
+          <div class="fields">
+            <div class="field full"><label class="l" for="reason">Neden KNRY Performance'a katılmak istiyorsunuz? *</label><textarea id="reason" maxlength="900" data-req data-min="20"></textarea><div class="counter"><span id="c1">0</span>/900</div><span class="emsg">En az 20 karakter yazın.</span></div>
+            <div class="field full"><label class="l" for="contribution">Klana nasıl katkı sağlayabilirsiniz?</label><textarea id="contribution" maxlength="900"></textarea><div class="counter"><span id="c2">0</span>/900</div></div>
+          </div>
+        </fieldset>
+        <fieldset data-step="3">
+          <h3>Özet</h3><p>Bilgilerinizi kontrol edin. Düzeltmek için geri dönebilirsiniz.</p>
+          <dl class="sum" id="sum"></dl>
+          <label class="consent"><input type="checkbox" id="consent"><span>Verdiğim bilgilerin doğru olduğunu ve başvurumun değerlendirilmesini kabul ediyorum.</span></label>
+          <div class="status" id="status" role="status"></div>
+        </fieldset>
+        <div class="nav2"><button type="button" class="btn line" id="prev">Geri</button><button type="button" class="btn" id="next">İleri</button></div>
+      </form>
+      <div class="card done" id="done" style="display:none">
+        <div class="tick">✓</div><h2>Başvurunuz hazır</h2>
+        <p style="color:var(--mute);max-width:500px;margin:8px auto">Başvuru numaranızı saklayın.</p>
+        <div class="ref" id="refCode">KNRY-0000</div>
+        <div class="row" style="justify-content:center"><button class="btn" id="copyApp">Başvuru özetini kopyala</button><button class="btn line" id="newApp">Yeni başvuru</button></div>
+        <p style="color:var(--mute);font-size:14px;margin-top:16px" id="doneNote"></p>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer><div class="wrap foot">
+  <div><strong>KNRY Performance</strong><br>Resmî klan platformu · Klan sahibi: @knryperformancee</div>
+  <div><a href="#about">Hakkımızda</a><a href="#rules">Kurallar</a><a href="#apply">Başvuru</a><br><span>© <span id="year"></span> KNRY Performance</span></div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* AYAR: Formspree adresinizi buraya yazın. YOUR_FORM_ID kalırsa başvuru özeti ekranda kopyalanabilir olarak gösterilir. */
+const FORM_ENDPOINT="https://formspree.io/f/mgaykaqo";
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2000)}
+async function copy(text){
+  try{await navigator.clipboard.writeText(text);toast("Kopyalandı")}
+  catch(e){const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();toast(ok?"Kopyalandı":"Kopyalanamadı, metni elle seçin")}
+}
+$("#year").textContent=new Date().getFullYear();
+
+/* Yönlendirici */
+const routes=["home","about","rules","roles","faq","apply"];
+let accepted=store.get("knry_accepted")==="1";
+function render(){
+  let id=(location.hash||"#home").slice(1);
+  if(!routes.includes(id))id="home";
+  $$(".panel").forEach(p=>p.classList.toggle("active",p.id==="p-"+id));
+  $$("#links a").forEach(a=>a.classList.toggle("on",a.dataset.r===id));
+  $("#links").classList.remove("open");$("#burger").setAttribute("aria-expanded","false");
+  if(id==="apply")applyGate();
+  window.scrollTo(0,0);
+}
+function go(id){ if(location.hash==="#"+id)render(); else location.hash=id; }
+addEventListener("hashchange",render);
+document.addEventListener("click",e=>{const c=e.target.closest("[data-copy]");if(c)copy(c.dataset.copy)});
+$("#burger").addEventListener("click",()=>{const o=$("#links").classList.toggle("open");$("#burger").setAttribute("aria-expanded",o)});
+
+/* Kurallar */
+const RULES=[
+["18 yaş ve üzeri olmak","Üyelik için minimum yaş 18'dir. Yanlış yaş veya yanıltıcı bilgi verilmesi başvurunun reddedilmesine neden olur."],
+["Saygılı iletişim","Hakaret, aşağılama, tehdit, taciz, ayrımcılık ve kişisel saldırı kesinlikle kabul edilmez."],
+["Aktiflik ve bilgilendirme","Üyelerin imkânları ölçüsünde aktif olması, uzun süreli yokluklarda yönetime haber vermesi beklenir."],
+["Takım ruhu","Diğer üyelere destek olunmalı, ekip etkinliklerinde saygılı ve yapıcı davranılmalıdır."],
+["Spam ve izinsiz reklam yasağı","İzinsiz reklam, spam, gereksiz etiketleme ve topluluk düzenini bozan paylaşımlar yasaktır."],
+["Güvenilirlik","Sahte hesap, taklit, dolandırıcılık, hile veya yanıltıcı beyan kabul edilmez."],
+["Yönetim kararlarına saygı","Yönetim uyarıları dikkate alınmalı; itirazlar saygılı ve uygun kanallardan iletilmelidir."],
+["Gizlilik","İzinsiz özel mesaj, kişisel bilgi veya kapalı topluluk içerikleri dışarıda paylaşılmamalıdır."],
+["Herkese eşit değerlendirme","Normal oyuncu, içerik üreticisi, fotoğrafçı veya editör olmanız başvuru önceliği sağlamaz."],
+["Kurallara aykırı davranışlar","İhlalin niteliğine göre uyarı, geçici uzaklaştırma veya üyeliğin sonlandırılması uygulanabilir."]];
+const seen=new Set(accepted?RULES.map((_,i)=>i):[]);
+$("#ruleList").innerHTML=RULES.map((r,i)=>`<details data-i="${i}"><summary><span class="num">${String(i+1).padStart(2,"0")}</span><span class="t">${r[0]}</span></summary><div class="body">${r[1]}</div></details>`).join("");
+function updateRead(){
+  const n=seen.size,all=n===RULES.length,cb=$("#acceptRules");
+  $("#readTxt").textContent="Okunan: "+n+" / "+RULES.length;
+  $("#readBar").style.width=(n/RULES.length*100)+"%";
+  cb.disabled=!all;
+  $("#acceptTxt").textContent="18 yaş ve üzeri olduğumu, yukarıdaki kuralların tamamını okuduğumu ve kabul ettiğimi onaylıyorum."+(all?"":" (Önce 10 maddeyi de açın.)");
+  $("#goApply").disabled=!(all&&cb.checked);
+}
+$$("#ruleList details").forEach(d=>{
+  if(seen.has(+d.dataset.i))d.classList.add("seen");
+  d.addEventListener("toggle",()=>{if(d.open){seen.add(+d.dataset.i);d.classList.add("seen");updateRead()}});
+});
+$("#openAll").addEventListener("click",()=>$$("#ruleList details").forEach(d=>d.open=true));
+$("#acceptRules").addEventListener("change",updateRead);
+$("#goApply").addEventListener("click",()=>{accepted=true;store.set("knry_accepted","1");go("apply")});
+if(accepted)$("#acceptRules").checked=true;
+updateRead();
+
+/* Roller */
+const ROLES=[
+ ["Normal oyuncu","Klanın temelini oluşturan oyunculardır. Buluşmalara ve ekip sürüşlerine katılır."],
+ ["İçerik üreticisi","Video, yayın veya kısa içerik üretir ve içeriklerinde klanı temsil edebilir."],
+ ["Fotoğrafçı","Oyun içi araç ve sahne fotoğrafları çeker, klanın görsel arşivine katkı verir."],
+ ["Video editörü","Çekim ve yayın görüntülerini kurgular, klan videolarını hazırlar."],
+ ["Tasarımcı","Logo, afiş ve kapak gibi görsel işlerde klana destek olur."],
+ ["Diğer","Listede olmayan bir katkınız varsa başvuruda belirtin, yönetim değerlendirir."]];
+$("#roleGrid").innerHTML=ROLES.map(r=>`<button class="card role" aria-expanded="false"><h3>${r[0]}</h3><div class="more">${r[1]}</div><p style="font-size:13px;margin-top:8px">Ayrıntı için tıklayın</p></button>`).join("");
+$$(".role").forEach(c=>c.addEventListener("click",()=>{const o=c.getAttribute("aria-expanded")!=="true";c.setAttribute("aria-expanded",o);c.querySelector("p").style.display=o?"none":"block"}));
+$("#roleOpts").innerHTML=ROLES.map(r=>`<label class="opt"><input type="radio" name="Rol" value="${r[0]}"><span>${r[0]}</span></label>`).join("");
+
+/* Başvuru sihirbazı */
+const form=$("#applyForm"),fsets=$$("fieldset",form);let step=0;
+const FIELDS=["name","age","game","contact","activity","hours","previous","reason","contribution"];
+function applyGate(){$("#gateBox").style.display=accepted?"none":"block";$("#wiz").style.display=accepted?"grid":"none"}
+function loadDraft(){
+  try{const d=JSON.parse(store.get("knry_draft")||"{}");FIELDS.forEach(k=>{if(d[k]!=null)$("#"+k).value=d[k]});
+    if(d.role){const r=$(`#roleOpts input[value="${d.role}"]`);if(r)r.checked=true}}catch(e){}
+  $("#c1").textContent=$("#reason").value.length;$("#c2").textContent=$("#contribution").value.length;
+}
+function saveDraft(){const d={};FIELDS.forEach(k=>d[k]=$("#"+k).value);const r=$("#roleOpts input:checked");d.role=r?r.value:"";store.set("knry_draft",JSON.stringify(d))}
+form.addEventListener("input",e=>{
+  if(e.target.id==="reason")$("#c1").textContent=e.target.value.length;
+  if(e.target.id==="contribution")$("#c2").textContent=e.target.value.length;
+  const f=e.target.closest(".field");if(f)f.classList.remove("err");
+  saveDraft();
+});
+function validate(n){
+  let ok=true;const fs=fsets[n];
+  $$("[data-req]",fs).forEach(el=>{
+    const f=el.closest(".field");let bad=!el.value.trim();
+    if(el.id==="age"){const a=+el.value;if(!bad&&a<18){bad=true;$("#ageMsg").textContent="Üyelik için 18 yaş ve üzeri olmalısınız."}else if(bad)$("#ageMsg").textContent="Yaşınızı girin."}
+    if(el.dataset.min&&el.value.trim().length<+el.dataset.min)bad=true;
+    f.classList.toggle("err",bad);if(bad)ok=false;
+  });
+  if(n===1&&!$("#roleOpts input:checked")){$("#roleOpts").closest(".field").classList.add("err");ok=false}
+  if(!ok){const first=$(".field.err input,.field.err select,.field.err textarea",fs);if(first)first.focus()}
+  return ok;
+}
+$("#roleOpts").addEventListener("change",()=>{$("#roleOpts").closest(".field").classList.remove("err");saveDraft()});
+function show(n){
+  step=n;fsets.forEach((f,i)=>f.classList.toggle("on",i===n));
+  $$("#stepList li").forEach((li,i)=>{li.classList.toggle("on",i===n);li.classList.toggle("done",i<n)});
+  $("#prev").style.visibility=n===0?"hidden":"visible";
+  $("#next").textContent=n===3?"Başvuruyu gönder":"İleri";
+  if(n===3)buildSummary();
+}
+function data(){
+  const r=$("#roleOpts input:checked");
+  return [["Ad / kullanıcı adı",$("#name").value],["Yaş",$("#age").value],["Oyun içi isim",$("#game").value],["İletişim hesabı",$("#contact").value],["Rol",r?r.value:""],["Aktiflik",$("#activity").value],["Günlük aktiflik",$("#hours").value],["Önceki klan",$("#previous").value],["Katılım nedeni",$("#reason").value],["Katkı",$("#contribution").value]];
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function buildSummary(){$("#sum").innerHTML=data().map(([k,v])=>`<div><dt>${k}</dt><dd>${v.trim()?esc(v):"<span style='color:#999'>Belirtilmedi</span>"}</dd></div>`).join("")}
+$("#prev").addEventListener("click",()=>{if(step>0)show(step-1)});
+$("#next").addEventListener("click",async()=>{
+  if(step<3){if(validate(step))show(step+1);return}
+  const st=$("#status");st.className="status";
+  if(!$("#consent").checked){st.className="status show";st.textContent="Göndermeden önce bilgilerin doğruluğunu onaylamalısınız.";return}
+  for(let i=0;i<3;i++){if(!validate(i)){show(i);return}}
+  const ref="KNRY-"+Math.random().toString(36).slice(2,6).toUpperCase()+Date.now().toString().slice(-3);
+  const text="KNRY PERFORMANCE BAŞVURUSU ("+ref+")\n"+data().map(([k,v])=>k+": "+(v.trim()||"-")).join("\n");
+  const btn=$("#next");btn.disabled=true;btn.textContent="Gönderiliyor...";
+  let sent=false;
+  if(FORM_ENDPOINT&&!FORM_ENDPOINT.includes("YOUR_FORM_ID")){
+    /* Gönderim başarısız olsa bile kullanıcı yarı yolda kalmaz: özet kopyalanabilir şekilde gösterilir. */
+    const ctrl=("AbortController" in window)?new AbortController():null;
+    const timer=ctrl?setTimeout(()=>ctrl.abort(),15000):null;
+    try{
+      const fd=new FormData();
+      data().forEach(([k,v])=>fd.append(k,v));
+      fd.append("Başvuru no",ref);
+      fd.append("_subject","KNRY Performance başvurusu - "+ref);
+      const res=await fetch(FORM_ENDPOINT,{method:"POST",body:fd,headers:{Accept:"application/json"},signal:ctrl?ctrl.signal:undefined});
+      sent=res.ok;
+    }catch(e){sent=false}
+    if(timer)clearTimeout(timer);
+  }
+  btn.disabled=false;btn.textContent="Başvuruyu gönder";
+  store.del("knry_draft");
+  $("#refCode").textContent=ref;
+  $("#doneNote").textContent=sent?"Başvurunuz yönetime iletildi. Sonuç, verdiğiniz iletişim hesabından bildirilecektir.":"Başvuru otomatik iletilemedi. Başvuru özetini kopyalayıp @knryperformancee hesabına gönderin.";
+  $("#copyApp").onclick=()=>copy(text);
+  form.style.display="none";$(".steps").style.display="none";$("#done").style.display="block";$("#wiz").style.gridTemplateColumns="1fr";
+  window.scrollTo(0,0);
+});
+$("#newApp").addEventListener("click",()=>{
+  form.reset();$("#c1").textContent="0";$("#c2").textContent="0";form.style.display="";$(".steps").style.display="";$("#done").style.display="none";$("#wiz").style.gridTemplateColumns="";show(0);
+});
+loadDraft();show(0);render();
+</script>
+</body>
+</html>
